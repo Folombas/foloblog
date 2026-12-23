@@ -4,30 +4,33 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#6750A4">
-  <title>FoloBlog — авторский лайф-блог</title>
+  <title>FoloBlog — авторский лайф-блог Александра Фоломкина</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
 
-  <link rel="stylesheet" href="css/md3.css?v=5">
-  <script type="module" src="js/theme.js?v=5"></script>
+  <link rel="stylesheet" href="css/md3.css?v=8">
+  <script type="module" src="js/theme.js?v=8"></script>
 </head>
 <body>
   <header class="md3-top-bar">
-    <a href="index.html" class="md3-brand">FOLO BLOG</a>
-    <nav class="md3-nav">
-      <a href="index.html" class="active">Главная</a>
-      <a href="cooking.html">Кулинария</a>
-      <a href="rap.html">Музыка Рэп</a>
-      <a href="digital-art.html">Цифровое Искусство</a>
-      <a href="it.html">Айтишка</a>
-      <a href="vlog.html">Влог</a>
-      <a href="travel.html">Travel</a>
+    <a href="index.html" class="md3-brand">
+      <span class="md3-brand-badge">Ф</span>
+      <span>FoloBlog</span>
+    </a>
+    <nav class="md3-nav" aria-label="Основная навигация">
+        <a href="index.html" class="active">Главная</a>
+        <a href="cooking.html">Кулинария</a>
+        <a href="rap.html">Музыка Рэп</a>
+        <a href="digital-art.html">Цифровое Искусство</a>
+        <a href="it.html">Айтишка</a>
+        <a href="vlog.html">Влог</a>
+        <a href="travel.html">Travel</a>
     </nav>
     <div class="md3-actions">
-      <button class="md3-icon-btn" onclick="import('./js/theme.js?v=5').then(m => m.toggleDarkMode())" title="Сменить тему">
+      <button class="md3-icon-btn" onclick="import('./js/theme.js?v=8').then(m => m.toggleDarkMode())" title="Сменить тему">
         <span class="material-symbols-outlined theme-icon">dark_mode</span>
       </button>
     </div>
@@ -36,75 +39,140 @@
   <main class="md3-container">
     <section class="md3-hero">
       <div>
+        <div class="md3-hero-eyebrow">
+          <span class="material-symbols-outlined" style="font-size:16px">auto_awesome</span>
+          Авторский лайф-блог
+        </div>
         <h1>Постригся и подровнял бородку</h1>
-        <p>Здравствуйте! 15 июня 2022 года я всё-таки сходил и постригся, а также подровнял свою замечательную бороду в одном из московских барбершопов.</p>
+        <p>Здравствуйте! 15 июня 2022 года я всё-таки сходил и постригся, а также подровнял свою замечательную бороду в одном из московских барбершопов. Рассказываю об этом событии в текстовой статье.</p>
         <a href="about.html" class="md3-btn">
           <span class="material-symbols-outlined">menu_book</span>
           Читать статью полностью
         </a>
       </div>
-      <div>
-        <img src="images/loading.gif" alt="Фото из блога" class="md3-hero-img">
+      <div class="md3-hero-media">
+        <img src="images/photo_img.png" alt="Александр Фоломкин" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='640' viewBox='0 0 600 640'><rect width='600' height='640' fill='%23EADDFF'/><circle cx='300' cy='250' r='110' fill='%236750A4' opacity='0.85'/><path d='M120 560c0-110 80-190 180-190s180 80 180 190' fill='%236750A4' opacity='0.85'/><text x='300' y='270' text-anchor='middle' fill='%23fff' font-size='64' font-family='Roboto,Arial' font-weight='700'>АФ</text></svg>'">
       </div>
     </section>
 
-    <section>
+    <section class="md3-section">
       <h2 class="md3-title">Всем привет! Меня зовут Александр Фоломкин</h2>
-      <p class="md3-subtitle">Добро пожаловать на мой авторский сайт-блог. Выбирай раздел по интересам:</p>
+      <p class="md3-subtitle">Добро пожаловать на мой авторский сайт-блог. Выбирай раздел по интересам или настрой цветовую схему Material You:</p>
 
-      <div class="md3-chip-row">
-        <button class="md3-chip selected" onclick="import('./js/theme.js?v=5').then(m => m.setSeedColor('purple'))">Фиолетовый</button>
-        <button class="md3-chip" onclick="import('./js/theme.js?v=5').then(m => m.setSeedColor('blue'))">Синий</button>
-        <button class="md3-chip" onclick="import('./js/theme.js?v=5').then(m => m.setSeedColor('green'))">Зелёный</button>
-        <button class="md3-chip" onclick="import('./js/theme.js?v=5').then(m => m.setSeedColor('orange'))">Оранжевый</button>
-        <button class="md3-chip" onclick="document.getElementById('about-dialog').showModal()">О блоге</button>
+      <div class="md3-chip-row" aria-label="Цветовая схема Material You">
+        <button class="md3-chip selected" data-seed="purple"
+          onclick="import('./js/theme.js?v=8').then(m => m.setSeedColor('purple'))">
+          <span class="material-symbols-outlined chip-check">check</span>Фиолетовый
+        </button>
+        <button class="md3-chip" data-seed="blue"
+          onclick="import('./js/theme.js?v=8').then(m => m.setSeedColor('blue'))">
+          <span class="material-symbols-outlined chip-check">check</span>Синий
+        </button>
+        <button class="md3-chip" data-seed="green"
+          onclick="import('./js/theme.js?v=8').then(m => m.setSeedColor('green'))">
+          <span class="material-symbols-outlined chip-check">check</span>Зелёный
+        </button>
+        <button class="md3-chip" data-seed="orange"
+          onclick="import('./js/theme.js?v=8').then(m => m.setSeedColor('orange'))">
+          <span class="material-symbols-outlined chip-check">check</span>Оранжевый
+        </button>
+        <button class="md3-chip" data-seed="teal"
+          onclick="import('./js/theme.js?v=8').then(m => m.setSeedColor('teal'))">
+          <span class="material-symbols-outlined chip-check">check</span>Бирюзовый
+        </button>
+        <button class="md3-chip" data-seed="rose"
+          onclick="import('./js/theme.js?v=8').then(m => m.setSeedColor('rose'))">
+          <span class="material-symbols-outlined chip-check">check</span>Розовый
+        </button>
+        <button class="md3-chip" onclick="document.getElementById('about-dialog').showModal()">
+          <span class="material-symbols-outlined" style="font-size:16px">info</span>О блоге
+        </button>
       </div>
 
       <div class="md3-grid">
         <a href="cooking.html" class="md3-card">
-          <span class="material-symbols-outlined md3-card-icon">restaurant</span>
+          <div class="md3-card-icon-wrap"><span class="material-symbols-outlined">restaurant</span></div>
           <h3>Кулинария</h3>
-          <p>Рецепты, эксперименты на кухне и любимые блюда.</p>
+          <p>Рецепты, эксперименты на кухне и любимые домашние блюда.</p>
+          <div class="md3-card-footer">
+            <span>Открыть раздел</span>
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </div>
         </a>
         <a href="rap.html" class="md3-card">
-          <span class="material-symbols-outlined md3-card-icon">mic</span>
+          <div class="md3-card-icon-wrap"><span class="material-symbols-outlined">mic</span></div>
           <h3>Музыка Рэп</h3>
-          <p>Плейлисты, разборы треков и собственные заметки о хип-хопе.</p>
+          <p>Плейлисты, разборы треков и личные заметки о хип-хопе.</p>
+          <div class="md3-card-footer">
+            <span>Открыть раздел</span>
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </div>
         </a>
         <a href="digital-art.html" class="md3-card">
-          <span class="material-symbols-outlined md3-card-icon">palette</span>
+          <div class="md3-card-icon-wrap"><span class="material-symbols-outlined">palette</span></div>
           <h3>Цифровое Искусство</h3>
           <p>Графика, дизайн, генеративное творчество и вдохновение.</p>
+          <div class="md3-card-footer">
+            <span>Открыть раздел</span>
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </div>
         </a>
         <a href="it.html" class="md3-card">
-          <span class="material-symbols-outlined md3-card-icon">terminal</span>
+          <div class="md3-card-icon-wrap"><span class="material-symbols-outlined">terminal</span></div>
           <h3>Айтишка</h3>
-          <p>Go, backend, Linux, Docker и путь в разработку.</p>
+          <p>Go, backend-разработка, Linux, Docker и путь в IT.</p>
+          <div class="md3-card-footer">
+            <span>Открыть раздел</span>
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </div>
         </a>
         <a href="vlog.html" class="md3-card">
-          <span class="material-symbols-outlined md3-card-icon">videocam</span>
+          <div class="md3-card-icon-wrap"><span class="material-symbols-outlined">videocam</span></div>
           <h3>Влог</h3>
           <p>Видеодневники, размышления и закулисье проектов.</p>
+          <div class="md3-card-footer">
+            <span>Открыть раздел</span>
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </div>
         </a>
         <a href="travel.html" class="md3-card">
-          <span class="material-symbols-outlined md3-card-icon">flight</span>
+          <div class="md3-card-icon-wrap"><span class="material-symbols-outlined">flight</span></div>
           <h3>Travel</h3>
-          <p>Путешествия, маршруты и воспоминания о поездках.</p>
+          <p>Путешествия, маршруты и тёплые воспоминания о поездках.</p>
+          <div class="md3-card-footer">
+            <span>Открыть раздел</span>
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </div>
         </a>
+      </div>
+
+      <div class="md3-info-banner">
+        <div>
+          <strong>Путь в IT и творчество</strong>
+          <p style="margin:4px 0 0;color:var(--md-sys-color-on-surface-variant);font-size:14px">Go-разработка, веб-эксперименты и личные заметки.</p>
+        </div>
+        <div class="md3-social-row">
+          <a class="md3-btn md3-btn-tonal" href="https://github.com/Folombas" target="_blank" rel="noopener">
+            <span class="material-symbols-outlined">code</span>GitHub
+          </a>
+          <a class="md3-btn md3-btn-outlined" href="it.html">
+            <span class="material-symbols-outlined">terminal</span>Айтишка
+          </a>
+        </div>
       </div>
     </section>
   </main>
 
   <dialog id="about-dialog" class="md3-dialog">
-    <h3 style="margin-top:0">О блоге</h3>
-    <p>FoloBlog — авторский лайф-блог Александра Фоломкина: кулинария, музыка, цифровое искусство, IT, влог и путешествия.</p>
-    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px">
+    <h3 style="margin:0 0 12px;font-size:22px">О блоге FoloBlog</h3>
+    <p style="margin:0 0 20px;color:var(--md-sys-color-on-surface-variant)">Авторский лайф-блог Александра Фоломкина: кулинария, музыка, цифровое искусство, IT и разработка на Go, влог и путешествия.</p>
+    <div style="display:flex;justify-content:flex-end;gap:10px">
       <button class="md3-btn md3-btn-tonal" onclick="document.getElementById('about-dialog').close()">Закрыть</button>
     </div>
   </dialog>
 
   <footer class="md3-footer">
-    © 2026 FoloBlog · Александр Фоломкин · Сделано с Material Design 3
+    © 2026 FoloBlog · Александр Фоломкин · Material Design 3
   </footer>
 </body>
 </html>

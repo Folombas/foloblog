@@ -220,5 +220,15 @@ style="width:80px; height:31px; border:0;" alt="Яндекс.Метрика" tit
   <md-filter-chip label="Material Design"></md-filter-chip>
   <md-filter-chip label="Путешествия"></md-filter-chip>
 </md-chip-set>
+<md-dialog id="about-dialog">
+  <div slot="headline">О блоге</div>
+  <div slot="content">
+    <p>Это авторский лайф-блог, посвящённый кулинарии, музыке, цифровому искусству, IT и путешествиям.</p>
+  </div>
+  <div slot="actions">
+    <md-text-button onclick="document.getElementById('about-dialog').close()">Закрыть</md-text-button>
+  </div>
+</md-dialog>
+<md-filled-tonal-button onclick="document.getElementById('about-dialog').show()">О сайте</md-filled-tonal-button>
 </body>
 </html>

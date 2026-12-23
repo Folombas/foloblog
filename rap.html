@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6750A4">
+  <title>Музыка Рэп — FoloBlog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+  <link rel="stylesheet" href="css/md3.css?v=5">
+  <script type="module" src="js/theme.js?v=5"></script>
+</head>
+<body>
+  <header class="md3-top-bar">
+    <a href="index.html" class="md3-brand">FOLO BLOG</a>
+    <nav class="md3-nav">
+      <a href="index.html">Главная</a>
+      <a href="cooking.html">Кулинария</a>
+      <a href="rap.html" class="active">Музыка Рэп</a>
+      <a href="digital-art.html">Цифровое Искусство</a>
+      <a href="it.html">Айтишка</a>
+      <a href="vlog.html">Влог</a>
+      <a href="travel.html">Travel</a>
+    </nav>
+    <div class="md3-actions">
+      <button class="md3-icon-btn" onclick="import('./js/theme.js?v=5').then(m => m.toggleDarkMode())" title="Сменить тему">
+        <span class="material-symbols-outlined theme-icon">dark_mode</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="md3-container">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px">
+      <span class="material-symbols-outlined" style="font-size:36px;color:var(--md-sys-color-primary)">mic</span>
+      <h1 class="md3-title" style="margin:0">Музыка Рэп</h1>
+    </div>
+    <p class="md3-subtitle">Плейлисты, разборы треков и размышления о хип-хопе.</p>
+
+    <div class="md3-grid">
+        <article class="md3-card">
+          <h3>Плейлист для кода</h3>
+          <p>Треки, под которые Go-код пишется быстрее.</p>
+        </article>
+        <article class="md3-card">
+          <h3>Классика 90-х</h3>
+          <p>Легендарные альбомы и их влияние.</p>
+        </article>
+        <article class="md3-card">
+          <h3>Андеграунд</h3>
+          <p>Независимые исполнители и свежие релизы.</p>
+        </article>
+    </div>
+  </main>
+
+  <footer class="md3-footer">
+    © 2026 FoloBlog · Александр Фоломкин
+  </footer>
+</body>
+</html>

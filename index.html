@@ -247,5 +247,10 @@ style="width:80px; height:31px; border:0;" alt="Яндекс.Метрика" tit
 <md-icon-button onclick="import('./js/theme.js').then(m => m.toggleDarkMode())">
   <md-icon>dark_mode</md-icon>
 </md-icon-button>
+<md-chip-set aria-label="Цветовая схема">
+  <md-filter-chip label="Фиолетовый" onclick="import('./js/theme.js').then(m => m.setSeedColor('#6750A4'))"></md-filter-chip>
+  <md-filter-chip label="Синий" onclick="import('./js/theme.js').then(m => m.setSeedColor('#00658f'))"></md-filter-chip>
+  <md-filter-chip label="Зелёный" onclick="import('./js/theme.js').then(m => m.setSeedColor('#2e7d32'))"></md-filter-chip>
+</md-chip-set>
 </body>
 </html>

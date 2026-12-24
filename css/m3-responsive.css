@@ -1,0 +1,125 @@
+/* ==========================================================================
+   M3 Responsive & Accessibility Layer for FoloBlog
+   ========================================================================== */
+
+/* 1. Fluid typography (clamp) */
+h1 { font-size: clamp(1.75rem, 4vw + 0.5rem, 3rem) !important; }
+h2 { font-size: clamp(1.4rem, 2.5vw + 0.5rem, 2.25rem) !important; }
+h3 { font-size: clamp(1.15rem, 1.5vw + 0.5rem, 1.6rem) !important; }
+p, li, a { font-size: clamp(0.95rem, 0.4vw + 0.85rem, 1.05rem); }
+
+/* 2. Touch targets >= 48px (M3) */
+button, .btn, nav a, .nav-link, .theme-toggle, #back-to-top,
+.filter-btn, .color-scheme-btn, .chip {
+  min-height: 48px;
+  min-width: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 3. Fluid container */
+.container, .wrap, main, .content {
+  width: min(100% - 2rem, 1200px);
+  margin-inline: auto;
+}
+
+/* 4. Adaptive grid for cards */
+.grid, .cards-grid, .services-grid, .blog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 1.25rem;
+}
+
+/* 5. Safe area for notched devices */
+body {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* 6. Mobile navigation drawer */
+.mobile-menu-btn {
+  display: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--md-sys-color-outline-variant, #49454F);
+  background: transparent;
+  color: inherit;
+  font-size: 22px;
+  cursor: pointer;
+}
+@media (max-width: 900px) {
+  .mobile-menu-btn { display: inline-flex; }
+  .site-nav, .main-nav, nav.navbar, .nav-links {
+    position: fixed;
+    top: 64px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--md-sys-color-surface, #141218);
+    flex-direction: column !important;
+    padding: 1.5rem;
+    gap: 0.5rem !important;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    z-index: 2000;
+    overflow-y: auto;
+  }
+  .site-nav.open, .main-nav.open, nav.navbar.open, .nav-links.open {
+    transform: translateX(0);
+  }
+  .site-nav a, .main-nav a, .nav-links a {
+    width: 100%;
+    justify-content: flex-start;
+    padding: 0.75rem 1rem;
+    font-size: 1.1rem;
+    border-radius: 12px;
+  }
+  .site-nav a:hover, .main-nav a:hover, .nav-links a:hover {
+    background: var(--md-sys-color-surface-container-high, #2B2930);
+  }
+}
+
+/* 7. Hero on mobile: stack */
+@media (max-width: 768px) {
+  .hero, .banner, .slider-bg {
+    flex-direction: column !important;
+    text-align: center;
+    padding: 1.5rem !important;
+  }
+  .hero img, .banner img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin-top: 1rem;
+  }
+  .hero h1 { font-size: 1.9rem !important; }
+}
+
+/* 8. Tables: horizontal scroll on mobile */
+table {
+  display: block;
+  overflow-x: auto;
+  width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 9. Code blocks: wrap */
+pre, code {
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* 10. Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

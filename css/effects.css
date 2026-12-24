@@ -1,0 +1,43 @@
+/* Плавное появление карточек */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 3D-наклон карточек при наведении */
+.tilt {
+  transition: transform 0.3s ease;
+  transform-style: preserve-3d;
+}
+.tilt:hover {
+  transform: perspective(1000px) rotateX(4deg) rotateY(4deg) scale(1.02);
+}
+
+/* Прогресс-бар чтения */
+#reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 4px;
+  background: var(--md-sys-color-primary, #6750A4);
+  z-index: 9999;
+  transition: width 0.1s ease-out;
+}
+
+/* Анимированный градиент для hero-секции */
+.hero-gradient {
+  background: linear-gradient(135deg, var(--md-sys-color-primary, #6750A4), var(--md-sys-color-secondary-container, #E8DEF8), var(--md-sys-color-primary, #6750A4));
+  background-size: 200% 200%;
+  animation: gradientShift 8s ease infinite;
+}
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}

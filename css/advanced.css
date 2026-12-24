@@ -1,0 +1,140 @@
+/* ==========================================================================
+   Advanced Visual Effects for FoloBlog
+   ========================================================================== */
+
+/* 1. Spotlight-свечение на карточках */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    500px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(208, 188, 255, 0.18),
+    transparent 45%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+/* 2. Кнопка «Наверх» в стиле M3 */
+#back-to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;
+  border: 1px solid var(--md-sys-color-outline-variant, #49454F);
+  background: var(--md-sys-color-primary-container, #4F378B);
+  color: var(--md-sys-color-on-primary-container, #EADDFF);
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 0.3s, transform 0.3s, visibility 0.3s;
+  z-index: 9998;
+}
+#back-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+#back-to-top:hover {
+  transform: translateY(-3px) scale(1.05);
+}
+
+/* 3. Glassmorphism для шапки */
+.site-header, header.navbar, body > header {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background-color: rgba(20, 18, 24, 0.78);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+[data-theme="light"] .site-header,
+[data-theme="light"] header.navbar,
+[data-theme="light"] body > header {
+  background-color: rgba(254, 247, 255, 0.8);
+}
+
+/* 4. Лайтбокс для изображений */
+.folo-lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 10000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.folo-lightbox.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.folo-lightbox img {
+  max-width: 92vw;
+  max-height: 86vh;
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+  transform: scale(0.92);
+  transition: transform 0.25s ease;
+}
+.folo-lightbox.open img {
+  transform: scale(1);
+}
+.folo-lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+}
+.folo-lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* 5. Доступность: уважение к reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .spotlight-card::before,
+  #back-to-top,
+  .folo-lightbox,
+  .folo-lightbox img {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media (max-width: 600px) {
+  #back-to-top {
+    right: 14px;
+    bottom: 14px;
+    width: 42px;
+    height: 42px;
+  }
+}
